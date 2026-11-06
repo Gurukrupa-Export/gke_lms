@@ -921,12 +921,15 @@ def get_employee_lms_data(user: str | None = None):
         },
         fields=[
             "name",
+            "member_name",
             "course",
             "progress",
             "creation"
         ],
         order_by="creation asc"
     )
+
+    # frappe.throw(f"{enrollments[0].member_name}")
 
     result = []
 
@@ -1077,6 +1080,7 @@ def get_employee_lms_data(user: str | None = None):
 
     return {
         "user": user,
+        "employee_name":enrollments[0].member_name,
         "department": department,
         "skills":skills,
         "goals":goals,
@@ -1996,8 +2000,6 @@ def validate_enrolled_course_skills(user: str | None = None):
                 or course_skill.get("skill")
                 or course_skill.get("skill_name")
             )
-            
-            # frappe.throw(f"{course_skill}")
 
             required_rating = (
                 course_skill.get("rating")
@@ -2068,16 +2070,7 @@ def validate_enrolled_course_skills(user: str | None = None):
                 # if matched_course.get("course") == data[0].name and matched_course.get("has_low_scores") is True:
             if matched_course.get("has_low_scores") is True:
                 
-                    # frappe.throw(f"{matched_course}")
-
-                    # frappe.log_error(
-                    #     title="User Skill Ratings Debug",
-                    #     message=frappe.as_json(matched_course)
-                    # )
-                    
                     course_name = matched_course.get("course")
-
-                    
 
                     # Avoid duplicate enrollment
                     if not frappe.db.exists(
@@ -2096,15 +2089,6 @@ def validate_enrolled_course_skills(user: str | None = None):
 
                         enrollment.insert(ignore_permissions=True)
                         frappe.db.commit()
-                        # frappe.log_error(
-                        #         title="Enrollment Inserted",
-                        #         message=frappe.as_json({
-                        #             "name": enrollment.name,
-                        #             "member": enrollment.member,
-                        #             "course": enrollment.course,
-                        #             "docstatus": enrollment.docstatus
-                        #         })
-                        #     )
 
             else:
                 frappe.log_error(
@@ -2153,4 +2137,3 @@ def get_employee_lms_data_for_user(user_id=None):
         return get_employee_lms_data()
     finally:
         frappe.set_user(logged_in_user)
- 
