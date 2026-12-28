@@ -109,6 +109,7 @@ tfoot td { font-weight: 700; background: #282828; }
       <div class="name" id="empName">Loading employee...</div>
       <div class="meta">
         <div>User<strong id="empId">-</strong></div>
+        <div>User Name<strong id="user_name">-</strong></div>
         <div>Designation<strong id="empDesignation">-</strong></div>
         <div>Department<strong id="empDepartment">-</strong></div>
         <div>Courses Enrolled<strong id="empCourseCount">0</strong></div>
@@ -255,6 +256,10 @@ const SKILL_GAP_API =
 
 const SCORE_THRESHOLD = 5;
 
+/* URL se user: Score_card.html?user_id=shubham_si@gkexport.com
+   (URL me nahi ho to server session wala user use hoga) */
+const URL_USER = new URLSearchParams(window.location.search).get("user_id");
+
 function el(id) {
   return document.getElementById(id);
 }
@@ -320,9 +325,12 @@ function renderLMS(data) {
   const courses = Array.isArray(data.courses) ? data.courses : [];
   const user = data.user || data.user_id || "-";
 
+  console.log(data);
+
   setText("empName", data.employee_name || user);
   setText("empInitials", getInitials(data.employee_name || user));
   setText("empId", user);
+  setText("user_name", data.employee_name);
   setText("empDesignation", data.designation || "-");
   setText("empDepartment", data.department || "-");
   setText("empCourseCount", courses.length);
@@ -568,7 +576,11 @@ async function loadSkillGap(user) {
 /* 4. APIs load independently so one failure does not hide the other section. */
 async function loadLMS() {
   try {
-    const response = await fetch(LMS_DATA_API, {
+    /* FIX: URL wala user API ko bhejo, warna server Administrator (session user) maan leta hai */
+    const lmsUrl = new URL(LMS_DATA_API, window.location.origin);
+    if (URL_USER) lmsUrl.searchParams.set("user", URL_USER);
+
+    const response = await fetch(lmsUrl.toString(), {
       method: "GET",
       credentials: "same-origin"
     });
@@ -580,9 +592,12 @@ async function loadLMS() {
 
     renderLMS(data);
 
-    if (data.user) {
-      loadAppraisal(data.user);
-      loadSkillGap(data.user);
+    /* FIX: appraisal aur skill gap bhi URL ke user ke liye */
+    const user = URL_USER || data.user;
+
+    if (user) {
+      loadAppraisal(user);
+      loadSkillGap(user);
     } else {
       showAppraisalError("LMS API did not return a user.");
       showSkillGapError("LMS API did not return a user.");

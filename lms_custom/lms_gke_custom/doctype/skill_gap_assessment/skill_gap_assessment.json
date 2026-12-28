@@ -1,0 +1,528 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "SGA-.YYYY.-.#####",
+ "creation": "2026-12-10 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "employee",
+  "user_id",
+  "employee_name",
+  "column_break_gen1",
+  "employee_level",
+  "employee_id",
+  "column_break_gen2",
+  "assessment_date",
+  "department",
+  "column_break_gen3",
+  "evaluator",
+  "designation",
+  "scores_section",
+  "score_cards",
+  "score_details_section",
+  "tech_score",
+  "behav_score",
+  "lead_score",
+  "eq_score",
+  "iq_score",
+  "conc_score",
+  "situation_score",
+  "psychometric_score",
+  "column_break_sd1",
+  "tech_max",
+  "behav_max",
+  "lead_max",
+  "eq_max",
+  "iq_max",
+  "conc_max",
+  "situation_max",
+  "psychometric_max",
+  "column_break_sd2",
+  "tech_pct",
+  "behav_pct",
+  "lead_pct",
+  "eq_pct",
+  "iq_pct",
+  "conc_pct",
+  "situation_pct",
+  "psychometric_pct",
+  "overall_section",
+  "total_marks",
+  "total_max_marks",
+  "column_break_ov1",
+  "overall_percentage",
+  "aggregate_percentage",
+  "column_break_ov2",
+  "risk_factor",
+  "gap_section",
+  "required_proficiency",
+  "skill_gap_identified",
+  "gap_severity",
+  "column_break_gap1",
+  "current_proficiency",
+  "remarks",
+  "action_section",
+  "action_plan_technical",
+  "column_break_act1",
+  "action_plan_soft_skills",
+  "lms_section",
+  "lms_subtopics",
+  "column_break_lms1",
+  "lms_categories",
+  "skills_section",
+  "skills",
+  "courses_section",
+  "lms_courses",
+  "enrollment_status",
+  "questions_section",
+  "question_responses"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General Information"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Data",
+   "label": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Employee name, ID or login email, as in HR's sheet."
+  },
+  {
+   "fieldname": "user_id",
+   "fieldtype": "Link",
+   "label": "LMS User",
+   "options": "User",
+   "in_standard_filter": 1,
+   "description": "Found automatically from Employee (email or full name). Picking it fetches the employee details from HRMS."
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1,
+   "description": "Fetched from HRMS (or the LMS User's full name)."
+  },
+  {
+   "fieldname": "column_break_gen1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee_level",
+   "fieldtype": "Select",
+   "label": "Employee Level",
+   "options": "\nStaff\nManager\nExecutive Level Senior",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_id",
+   "fieldtype": "Data",
+   "label": "Employee ID",
+   "description": "Fetched from HRMS."
+  },
+  {
+   "fieldname": "column_break_gen2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessment_date",
+   "fieldtype": "Date",
+   "label": "Assessment Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department",
+   "description": "Fetched from HRMS."
+  },
+  {
+   "fieldname": "column_break_gen3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evaluator",
+   "fieldtype": "Data",
+   "label": "Evaluator"
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "description": "Fetched from HRMS."
+  },
+  {
+   "fieldname": "scores_section",
+   "fieldtype": "Section Break",
+   "label": "Skill Assessment & Scores"
+  },
+  {
+   "fieldname": "score_cards",
+   "fieldtype": "HTML",
+   "label": "Score Cards"
+  },
+  {
+   "fieldname": "score_details_section",
+   "fieldtype": "Section Break",
+   "label": "Score Details",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.__islocal",
+   "description": "Enter the Score. Max fills itself from the Employee Level, and % is calculated if left blank."
+  },
+  {
+   "fieldname": "tech_score",
+   "fieldtype": "Float",
+   "label": "Technical Score"
+  },
+  {
+   "fieldname": "behav_score",
+   "fieldtype": "Float",
+   "label": "Behavioural Score"
+  },
+  {
+   "fieldname": "lead_score",
+   "fieldtype": "Float",
+   "label": "Leadership Score",
+   "depends_on": "eval:doc.employee_level!='Staff'"
+  },
+  {
+   "fieldname": "eq_score",
+   "fieldtype": "Float",
+   "label": "EQ Score"
+  },
+  {
+   "fieldname": "iq_score",
+   "fieldtype": "Float",
+   "label": "IQ Score"
+  },
+  {
+   "fieldname": "conc_score",
+   "fieldtype": "Float",
+   "label": "Conceptual Score",
+   "depends_on": "eval:doc.employee_level!='Executive Level Senior'"
+  },
+  {
+   "fieldname": "situation_score",
+   "fieldtype": "Float",
+   "label": "Situation Score",
+   "depends_on": "eval:doc.employee_level=='Executive Level Senior'"
+  },
+  {
+   "fieldname": "psychometric_score",
+   "fieldtype": "Float",
+   "label": "Psychometric Score",
+   "depends_on": "eval:doc.employee_level=='Executive Level Senior'"
+  },
+  {
+   "fieldname": "column_break_sd1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tech_max",
+   "fieldtype": "Float",
+   "label": "Technical Max"
+  },
+  {
+   "fieldname": "behav_max",
+   "fieldtype": "Float",
+   "label": "Behavioural Max"
+  },
+  {
+   "fieldname": "lead_max",
+   "fieldtype": "Float",
+   "label": "Leadership Max",
+   "depends_on": "eval:doc.employee_level!='Staff'"
+  },
+  {
+   "fieldname": "eq_max",
+   "fieldtype": "Float",
+   "label": "EQ Max"
+  },
+  {
+   "fieldname": "iq_max",
+   "fieldtype": "Float",
+   "label": "IQ Max"
+  },
+  {
+   "fieldname": "conc_max",
+   "fieldtype": "Float",
+   "label": "Conceptual Max",
+   "depends_on": "eval:doc.employee_level!='Executive Level Senior'"
+  },
+  {
+   "fieldname": "situation_max",
+   "fieldtype": "Float",
+   "label": "Situation Max",
+   "depends_on": "eval:doc.employee_level=='Executive Level Senior'"
+  },
+  {
+   "fieldname": "psychometric_max",
+   "fieldtype": "Float",
+   "label": "Psychometric Max",
+   "depends_on": "eval:doc.employee_level=='Executive Level Senior'"
+  },
+  {
+   "fieldname": "column_break_sd2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tech_pct",
+   "fieldtype": "Percent",
+   "label": "Technical %"
+  },
+  {
+   "fieldname": "behav_pct",
+   "fieldtype": "Percent",
+   "label": "Behavioural %"
+  },
+  {
+   "fieldname": "lead_pct",
+   "fieldtype": "Percent",
+   "label": "Leadership %",
+   "depends_on": "eval:doc.employee_level!='Staff'"
+  },
+  {
+   "fieldname": "eq_pct",
+   "fieldtype": "Percent",
+   "label": "EQ %"
+  },
+  {
+   "fieldname": "iq_pct",
+   "fieldtype": "Percent",
+   "label": "IQ %"
+  },
+  {
+   "fieldname": "conc_pct",
+   "fieldtype": "Percent",
+   "label": "Conceptual %",
+   "depends_on": "eval:doc.employee_level!='Executive Level Senior'"
+  },
+  {
+   "fieldname": "situation_pct",
+   "fieldtype": "Percent",
+   "label": "Situation %",
+   "depends_on": "eval:doc.employee_level=='Executive Level Senior'"
+  },
+  {
+   "fieldname": "psychometric_pct",
+   "fieldtype": "Percent",
+   "label": "Psychometric %",
+   "depends_on": "eval:doc.employee_level=='Executive Level Senior'"
+  },
+  {
+   "fieldname": "overall_section",
+   "fieldtype": "Section Break",
+   "label": "Overall Evaluation"
+  },
+  {
+   "fieldname": "total_marks",
+   "fieldtype": "Float",
+   "label": "Total Marks Obtained",
+   "description": "Sum of the section scores if left blank."
+  },
+  {
+   "fieldname": "total_max_marks",
+   "fieldtype": "Float",
+   "label": "Total Max Marks",
+   "default": "100"
+  },
+  {
+   "fieldname": "column_break_ov1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overall_percentage",
+   "fieldtype": "Percent",
+   "label": "Overall Percentage %"
+  },
+  {
+   "fieldname": "aggregate_percentage",
+   "fieldtype": "Percent",
+   "label": "Aggregate %",
+   "in_list_view": 1,
+   "description": "Average of the active section % if left blank."
+  },
+  {
+   "fieldname": "column_break_ov2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "risk_factor",
+   "fieldtype": "Select",
+   "label": "Risk Factor",
+   "options": "\nLow Risk\nModerate Risk\nHigh Risk\nRed Alert",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Filled from Aggregate % if left blank."
+  },
+  {
+   "fieldname": "gap_section",
+   "fieldtype": "Section Break",
+   "label": "Skill Proficiency & Gap Analysis"
+  },
+  {
+   "fieldname": "required_proficiency",
+   "fieldtype": "Int",
+   "label": "Required Skill Proficiency (1-5)",
+   "default": "5"
+  },
+  {
+   "fieldname": "skill_gap_identified",
+   "fieldtype": "Select",
+   "label": "Skill Gap Identified",
+   "options": "\nYes\nNo",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "gap_severity",
+   "fieldtype": "Select",
+   "label": "Gap Severity",
+   "options": "\nMinor\nMajor\nCritical\nMore Critical"
+  },
+  {
+   "fieldname": "column_break_gap1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_proficiency",
+   "fieldtype": "Int",
+   "label": "Current Skill Proficiency (1-5)"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "action_section",
+   "fieldtype": "Section Break",
+   "label": "Training & Development Action Plan"
+  },
+  {
+   "fieldname": "action_plan_technical",
+   "fieldtype": "Long Text",
+   "label": "Action Plan (Technical)"
+  },
+  {
+   "fieldname": "column_break_act1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "action_plan_soft_skills",
+   "fieldtype": "Long Text",
+   "label": "Action Plan (Soft Skills)"
+  },
+  {
+   "fieldname": "lms_section",
+   "fieldtype": "Section Break",
+   "label": "Recommended LMS Courses"
+  },
+  {
+   "fieldname": "lms_subtopics",
+   "fieldtype": "Small Text",
+   "label": "LMS Subtopics (Newline Separated)"
+  },
+  {
+   "fieldname": "column_break_lms1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lms_categories",
+   "fieldtype": "Small Text",
+   "label": "LMS Categories (Newline Separated)"
+  },
+  {
+   "fieldname": "skills_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "skills",
+   "fieldtype": "Table",
+   "label": "Skills",
+   "options": "Courses Skills",
+   "description": "Each skill with the employee's current rating. The employee is enrolled in every course tagged with that skill (LMS Course > Course Skills) that needs a higher rating."
+  },
+  {
+   "fieldname": "courses_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lms_courses",
+   "fieldtype": "Table",
+   "label": "LMS Courses",
+   "options": "Skill Gap Learning Topic",
+   "description": "Filled automatically on save from the LMS Subtopics and the Skills table. Don't add rows here. Reason says why each course was or wasn't enrolled."
+  },
+  {
+   "fieldname": "enrollment_status",
+   "fieldtype": "Select",
+   "label": "LMS Enrollment Status",
+   "options": "\nPending\nEnrolled\nPartially Enrolled\nNot Required",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "questions_section",
+   "fieldtype": "Section Break",
+   "label": "Question Responses",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "question_responses",
+   "fieldtype": "Table",
+   "label": "Question Responses",
+   "options": "Skill Gap Question Score"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-11 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lms Gke Custom",
+ "name": "Skill Gap Assessment",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "search_fields": "employee,employee_id,employee_level,risk_factor",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee",
+ "track_changes": 1
+}

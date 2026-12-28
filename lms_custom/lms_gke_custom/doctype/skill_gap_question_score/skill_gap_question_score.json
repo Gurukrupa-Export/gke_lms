@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 16:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "question_number",
+  "question_code",
+  "score"
+ ],
+ "fields": [
+  {
+   "fieldname": "question_number",
+   "fieldtype": "Int",
+   "label": "Question Number",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "question_code",
+   "fieldtype": "Data",
+   "label": "Question Code",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "label": "Score Obtained",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lms Gke Custom",
+ "name": "Skill Gap Question Score",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
