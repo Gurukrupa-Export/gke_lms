@@ -310,7 +310,7 @@ import requests
 import json
 
 
-HRMS_API_URL = "http://ec2-13-234-27-130.ap-south-1.compute.amazonaws.com:8001/api/method/lms_des_dept"
+HRMS_API_URL = "https://gkexport.frappe.cloud/api/method/lms_des_dept"
 
 
 @frappe.whitelist(allow_guest=True)
@@ -1760,7 +1760,7 @@ def calculate_goal_score(user_id: str | None = None) -> dict:
             }
 
         url = (
-            "http://ec2-13-234-27-130.ap-south-1.compute.amazonaws.com:8001"
+            "https://gkexport.frappe.cloud" 
             "/api/method/get_employee_apprisal"
         )
 
@@ -1925,7 +1925,7 @@ import requests
 
 
 SKILLS_GRADE_API = (
-    "http://ec2-13-234-27-130.ap-south-1.compute.amazonaws.com:8001/api/method/get_user_skills_grade_for_lms"
+    "https://gkexport.frappe.cloud/api/method/get_user_skills_grade_for_lms"
 )
 
 

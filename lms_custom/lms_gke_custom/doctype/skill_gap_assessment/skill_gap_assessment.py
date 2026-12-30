@@ -65,7 +65,7 @@ NEEDED = DONE + ("Pending", "Failed", "Course Not Found")
 
 # HRMS site that owns Employee / Department / Designation (same server as SKILLS_GRADE_API in
 # api/course_assignment.py). Set "hrms_base_url" in site_config.json to override.
-DEFAULT_HRMS_BASE_URL = "http://localhost:8001"
+DEFAULT_HRMS_BASE_URL = "https://gkexport.frappe.cloud"
 
 # Custom table on LMS Course listing the skills a course teaches (and the rating it needs).
 COURSE_SKILLS_FIELD = "custom_course_skills"
